@@ -11,9 +11,4 @@ public interface IGitHubUserMapManager
     /// <param name="githubUserId">The GitHub user ID to look up.</param>
     /// <returns>The corresponding Discord user ID, or <see langword="null"/> if no mapping exists.</returns>
     string? GetById(long githubUserId);
-
-    /// <summary>Resolves a numeric ID from a username via the GitHub API and looks it up in the map.</summary>
-    /// <param name="login">The GitHub login name to look up.</param>
-    /// <returns>The corresponding Discord user ID, or <see langword="null"/> if no mapping exists.</returns>
-    Task<string?> GetFromUsernameAsync(string login);
 }

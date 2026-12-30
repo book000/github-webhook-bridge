@@ -29,14 +29,7 @@ hostBuilder.ConfigureServices(services =>
     services
         // General-purpose HttpClient (available via IHttpClientFactory)
         .AddHttpClient()
-        // Client for the GitHub API
-        .AddHttpClient("github", c =>
-        {
-            c.BaseAddress = new Uri("https://api.github.com");
-            c.DefaultRequestHeaders.Add("User-Agent", "github-webhook-bridge");
-            c.Timeout = TimeSpan.FromSeconds(10);
-        })
-        .Services
+
         // Client for fetching configuration files
         .AddConfigHttpClient()
         .Services
@@ -72,3 +65,4 @@ hostBuilder.ConfigureServices(services =>
 
 using IHost host = hostBuilder.Build();
 host.Run();
+
